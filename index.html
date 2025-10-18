@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo: Patologia Renal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover:not(.selected) {
+            background-color: #e0e7ff;
+            transform: translateY(-2px);
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+        .feedback-correct {
+            background-color: #f0fdf4;
+            color: #15803d;
+        }
+        .feedback-incorrect {
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-800">Quiz Interativo de Patologia Renal</h1>
+            <p class="text-slate-600 mt-2">Teste seus conhecimentos em Infecção Urinária e Calculose Renal.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>Criado para fins educacionais.</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            // Bloco I: Infecção do Trato Urinário (ITU) - Conceitos Gerais e Patogênese
+            {
+                question: "1. Uma mulher de 68 anos, na pós-menopausa, apresenta-se com episódios recorrentes de cistite. A análise da sua microbiota vaginal revela uma diminuição significativa de <i>Lactobacillus sp.</i> e um pH de 6,5. Considerando a patogênese da ITU ascendente, qual dos seguintes mecanismos é o mais diretamente favorecido por esta alteração?",
+                options: [
+                    { text: "A via hematogênica de infecção torna-se a principal rota de entrada para uropatógenos como <i>Staphylococcus aureus</i>, devido à atrofia da mucosa.", feedback: "<b>Incorreto.</b> A via hematogênica é rara e tipicamente associada a quadros de bacteremia, como endocardite, não sendo favorecida diretamente pela alteração do pH vaginal. A atrofia da mucosa predispõe à colonização local, que favorece a via ascendente." },
+                    { text: "A colonização do vestíbulo vaginal por bactérias entéricas, como <i>Escherichia coli</i>, é facilitada pela ausência da barreira ácida e competitiva normalmente mantida pelos lactobacilos.", feedback: "<b>Correto.</b> A queda de estrogênio na pós-menopausa diminui o glicogênio vaginal, reduzindo a população de lactobacilos. Sem a produção de ácido lático por eles, o pH vaginal aumenta, eliminando uma barreira de defesa crucial e permitindo que bactérias da flora intestinal colonizem a região, iniciando a via ascendente da infecção." },
+                    { text: "A incompetência da junção vesicoureteral é induzida diretamente pela alteração do pH vaginal, permitindo o refluxo de urina para os rins.", feedback: "<b>Incorreto.</b> A incompetência da junção vesicoureteral é um problema anatômico ou funcional da própria junção, não sendo causado por alterações no pH da vagina. O refluxo é um fator de risco para pielonefrite, mas sua causa é distinta." },
+                    { text: "Ocorre uma predisposição à formação de cálculos de estruvita, que servem como nicho para a persistência bacteriana, devido à alcalinização do ambiente vaginal.", feedback: "<b>Incorreto.</b> Cálculos de estruvita formam-se na <b>urina</b> alcalina, como resultado da ação de bactérias produtoras de urease (ex: Proteus). A alcalinização do ambiente vaginal facilita a colonização bacteriana, mas não causa diretamente a formação de cálculos na bexiga ou rins." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "2. Um paciente de 30 anos, sem comorbidades, é diagnosticado com endocardite infecciosa por <i>Staphylococcus aureus</i>. Durante a internação, desenvolve dor no flanco e febre, e uma tomografia computadorizada revela múltiplos pequenos abscessos no córtex de ambos os rins. Qual via de infecção renal é a mais consistente com este quadro clínico e etiológico?",
+                options: [
+                    { text: "Via ascendente, a partir da colonização da uretra distal por <i>S. aureus</i>, que ascendeu aos rins devido a um refluxo vesicoureteral não diagnosticado.", feedback: "<b>Incorreto.</b> Embora possível, <i>S. aureus</i> não é um uropatógeno comum da via ascendente. A apresentação com múltiplos abscessos renais bilaterais em um paciente com endocardite por <i>S. aureus</i> é a marca registrada da disseminação hematogênica." },
+                    { text: "Via linfática, através da disseminação de êmbolos sépticos a partir de linfonodos abdominais infectados.", feedback: "<b>Incorreto.</b> A via linfática de infecção renal é extremamente rara e não é considerada uma rota clinicamente significativa na patogênese da pielonefrite." },
+                    { text: "Via hematogênica ou descendente, na qual êmbolos sépticos provenientes das vegetações valvares cardíacas se alojam nos capilares glomerulares e peritubulares, causando infecção.", feedback: "<b>Correto.</b> Este é o exemplo clássico da via hematogênica. A bacteremia por <i>S. aureus</i> a partir da endocardite leva à semeadura de êmbolos sépticos em órgãos ricamente vascularizados, como os rins, resultando em múltiplos abscessos corticais." },
+                    { text: "Via ascendente, complicada por uma infecção hospitalar por <i>Pseudomonas aeruginosa</i> devido à cateterização vesical, sobreposta à bacteremia inicial.", feedback: "<b>Incorreto.</b> Esta alternativa introduz um agente diferente (<i>Pseudomonas</i>) e uma via diferente. O quadro clínico e o agente etiológico inicial (<i>S. aureus</i>) apontam de forma conclusiva para a via hematogênica como a causa primária dos abscessos renais." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "3. No contexto da patogênese da pielonefrite ascendente, a transição da cistite para a infecção do parênquima renal é um evento crítico. Qual das seguintes condições representa o fator determinante mais crucial para permitir que microrganismos da bexiga atinjam a pelve e o parênquima renal?",
+                options: [
+                    { text: "A alta virulência do agente etiológico, como a presença de fímbrias do tipo P em cepas de <i>E. coli</i>, que por si só garante a migração contra o fluxo urinário.", feedback: "<b>Incorreto.</b> Fatores de virulência são importantes para a adesão e sobrevivência da bactéria, mas não garantem por si só a ascensão contra o fluxo urinário. Eles facilitam a infecção uma vez que a bactéria atinge o rim, mas o transporte mecânico é o passo limitante." },
+                    { text: "A estase urinária causada por obstrução do fluxo, como em casos de hiperplasia prostática benigna, que anula a eficácia do fluxo urinário como mecanismo de defesa.", feedback: "<b>Incorreto.</b> A estase urinária é um fator de risco extremamente importante, pois permite a multiplicação bacteriana na bexiga e reduz a 'lavagem' do trato urinário. No entanto, o refluxo é o mecanismo que efetivamente transporta a urina infectada para cima." },
+                    { text: "A incompetência da junção vesicoureteral, que permite o refluxo de urina contaminada da bexiga para os ureteres e, subsequentemente, para os rins.", feedback: "<b>Correto.</b> O refluxo vesicoureteral (RVU) é o fator mecânico chave. A falha da válvula na junção vesicoureteral permite que a urina da bexiga, potencialmente infectada, retorne aos ureteres e à pelve renal durante a micção. Este é o principal mecanismo de transporte de bactérias para o trato urinário superior." },
+                    { text: "A presença de um corpo estranho, como um cateter vesical, que atua primariamente como uma via direta de transporte bacteriano até a pelve renal.", feedback: "<b>Incorreto.</b> Um cateter facilita a entrada de bactérias na bexiga e serve como um nicho para a formação de biofilme, mas não transporta diretamente as bactérias até a pelve renal. A infecção ascendente a partir do cateter ainda depende de outros fatores, como o refluxo." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "4. A \"cistite de lua de mel\" é uma forma de ITU aguda comum em mulheres jovens sexualmente ativas. Embora a <i>E. coli</i> seja a causa mais frequente de ITUs em geral, outro agente se destaca nesse cenário clínico específico. Qual é o agente etiológico caracteristicamente associado a este quadro?",
+                options: [
+                    { text: "<i>Proteus mirabilis</i>", feedback: "<b>Incorreto.</b> <i>Proteus</i> é um uropatógeno importante, frequentemente associado a cálculos de estruvita e infecções em pacientes cateterizados, mas não é o agente clássico da 'cistite de lua de mel'." },
+                    { text: "<i>Staphylococcus saprophyticus</i>", feedback: "<b>Correto.</b> <i>Staphylococcus saprophyticus</i> é um coco gram-positivo classicamente responsável por uma proporção significativa de cistites agudas em mulheres jovens sexualmente ativas. Sua associação com o intercurso sexual lhe rendeu essa associação epidemiológica." },
+                    { text: "<i>Klebsiella pneumoniae</i>", feedback: "<b>Incorreto.</b> <i>Klebsiella</i> é mais comum em ITUs hospitalares ou em pacientes com comorbidades, como diabetes, e não é o agente característico deste cenário." },
+                    { text: "<i>Enterococcus faecalis</i>", feedback: "<b>Incorreto.</b> <i>Enterococcus</i> é mais frequentemente associado a infecções hospitalares, pacientes idosos e manipulação do trato urinário, como sondagens." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "5. Um paciente idoso, acamado e com sonda vesical de demora, desenvolve uma infecção urinária. A cultura de urina é positiva para <i>Proteus mirabilis</i>. A presença deste microrganismo específico é particularmente preocupante devido à sua capacidade de:",
+                options: [
+                    { text: "Produzir adesinas potentes que se ligam especificamente ao epitélio de transição, causando uma inflamação mais severa que a <i>E. coli</i>.", feedback: "<b>Incorreto.</b> Embora o <i>Proteus</i> possua fatores de virulência, sua característica mais distintiva e clinicamente relevante no trato urinário é a produção de urease, não uma inflamação inerentemente mais severa que a causada por <i>E. coli</i> uropatogênica." },
+                    { text: "Metabolizar a ureia em amônia através da enzima urease, alcalinizando a urina e promovendo a precipitação de sais de fosfato de amônio e magnésio.", feedback: "<b>Correto.</b> Esta é a principal característica patogênica do <i>Proteus</i> no trato urinário. A urease alcaliniza a urina, o que leva à formação de cálculos de estruvita (infecciosos). Esses cálculos podem abrigar bactérias, dificultando a erradicação da infecção e servindo como fonte de ITUs recorrentes." },
+                    { text: "Invadir a corrente sanguínea mais rapidamente que outros uropatógenos, levando a uma alta incidência de urossepse por via descendente.", feedback: "<b>Incorreto.</b> Qualquer uropatógeno pode causar urossepse (infecção ascendente que chega ao sangue), mas o <i>Proteus</i> não é conhecido por ter uma capacidade de invasão sanguínea superior à da <i>E. coli</i>, por exemplo. A via descendente implica em infecção vinda do sangue para o rim, o que não é o caso aqui." },
+                    { text: "Ser intrinsecamente resistente à maioria dos antibióticos utilizados para tratar ITUs comunitárias, como as fluoroquinolonas.", feedback: "<b>Incorreto.</b> Embora a resistência seja uma preocupação crescente, o <i>Proteus</i> não é intrinsecamente resistente a todas as classes de antibióticos comuns. Sua principal característica preocupante é a produção de urease e a formação de cálculos." }
+                ],
+                correctAnswer: 1
+            },
+            // Bloco II: Pielonefrite Aguda e Crônica
+            {
+                question: "6. No exame macroscópico de um rim removido cirurgicamente, observa-se um órgão aumentado de volume e edemaciado. A superfície externa exibe múltiplos pequenos focos purulentos amarelados, alguns com um halo hemorrágico. Ao corte, notam-se estrias amareladas que se estendem da cortical para a medula em direção às papilas. Qual dos seguintes achados microscópicos é o correlato direto e mais característico dessas estrias amareladas?",
+                options: [
+                    { text: "Infiltrado inflamatório mononuclear denso e fibrose intersticial, com atrofia de túbulos adjacentes.", feedback: "<b>Incorreto.</b> Esta descrição corresponde aos achados da pielonefrite crônica, que representa um processo de cicatrização e inflamação persistente, não a inflamação purulenta aguda." },
+                    { text: "Necrose de coagulação das papilas renais, com perda da definição nuclear e arquitetural.", feedback: "<b>Incorreto.</b> Esta é uma complicação grave da pielonefrite aguda (necrose papilar), mas não representa a aparência primária das estrias purulentas, que são a própria infecção ativa." },
+                    { text: "Acúmulos de neutrófilos e debris celulares no lúmen dos túbulos coletores e túbulos renais, formando cilindros leucocitários.", feedback: "<b>Correto.</b> A pielonefrite aguda é uma nefrite túbulo-intersticial supurativa. As estrias amarelas macroscópicas são a visualização do pus (neutrófilos) preenchendo os túbulos renais, que é exatamente o que se vê na microscopia como cilindros leucocitários e infiltrado neutrofílico no interstício." },
+                    { text: "Dilatação de túbulos preenchidos por material hialino eosinofílico, conferindo um aspecto de 'tireoidização' ao parênquima.", feedback: "<b>Incorreto.</b> A 'tireoidização' é um achado clássico da pielonefrite crônica, representando túbulos atróficos e dilatados preenchidos com proteínas, um sinal de lesão e reparo de longa data." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "7. A pielonefrite crônica é uma causa significativa de insuficiência renal. Sua aparência macroscópica é distinta. Qual das descrições a seguir melhor caracteriza as alterações macroscópicas encontradas em um rim com pielonefrite crônica associada a refluxo?",
+                options: [
+                    { text: "Rim globalmente aumentado de tamanho, com superfície lisa e pálida, e perda da diferenciação córtico-medular.", feedback: "<b>Incorreto.</b> Um rim aumentado e pálido pode ser visto em várias condições, como amiloidose ou nefrite intersticial aguda difusa, mas não é típico da cicatrização da pielonefrite crônica, que causa retração." },
+                    { text: "Presença de múltiplos cistos de tamanhos variados em todo o parênquima, substituindo o tecido renal normal.", feedback: "<b>Incorreto.</b> Esta é a descrição clássica da doença renal policística." },
+                    { text: "Cicatrização irregular e assimétrica, com depressões corticais sobrepostas a cálices renais deformados (achatados ou dilatados) e afinamento do córtex.", feedback: "<b>Correto.</b> Esta é a descrição macroscópica patognomônica da pielonefrite crônica. A fibrose (cicatrização) retrai o parênquima, criando depressões na superfície. Essa cicatrização ocorre sobre os cálices, que se tornam deformados pela inflamação crônica. A destruição do tecido leva ao afinamento do córtex." },
+                    { text: "Múltiplos abscessos corticais e medulares bem definidos, com áreas de hemorragia e necrose, em um rim edemaciado.", feedback: "<b>Incorreto.</b> Esta é a descrição de uma pielonefrite aguda grave, com formação de abscessos, e não do estágio crônico e cicatricial." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "8. O termo \"tireoidização\" é um achado histopatológico clássico em certas condições renais crônicas. Este achado refere-se a:",
+                options: [
+                    { text: "Infiltração do parênquima renal por células inflamatórias crônicas que se organizam em folículos linfoides, semelhantes aos encontrados na Tireoidite de Hashimoto.", feedback: "<b>Incorreto.</b> Embora folículos linfoides possam ser vistos na inflamação crônica, o termo 'tireoidização' tem uma base de comparação visual diferente." },
+                    { text: "Túbulos renais atróficos ou dilatados, com epitélio achatado, preenchidos por cilindros hialinos eosinofílicos que se assemelham ao coloide da tireoide.", feedback: "<b>Correto.</b> A semelhança visual entre os túbulos renais danificados, dilatados e cheios de proteína (cilindros) e os folículos da glândula tireoide preenchidos por coloide deu origem a este termo descritivo na histopatologia." },
+                    { text: "Fibrose intersticial extensa que substitui os túbulos, deixando apenas os glomérulos hialinizados, com um padrão que lembra a fibrose tireoidiana.", feedback: "<b>Incorreto.</b> Embora a fibrose intersticial seja um componente da pielonefrite crônica, o termo 'tireoidização' refere-se especificamente à aparência dos túbulos, não da fibrose." },
+                    { text: "Deposição de material amiloide no interstício e glomérulos, que se cora de forma semelhante ao coloide tireoidiano com a coloração de P.A.S.", feedback: "<b>Incorreto.</b> A deposição de amiloide é uma patologia distinta (amiloidose). A 'tireoidização' descreve uma alteração estrutural dos túbulos, não a deposição de uma substância exógena." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "9. Um paciente diabético tipo 1, mal controlado, é internado com um quadro severo de pielonefrite aguda. Apesar da antibioticoterapia, ele evolui com piora súbita da função renal e hematúria macroscópica. Qual complicação específica da pielonefrite aguda é mais provável neste paciente, dado o seu histórico de diabetes?",
+                options: [
+                    { text: "Pionefrose, com obstrução completa do ureter por material purulento.", feedback: "<b>Incorreto.</b> Pionefrose (pus na pelve renal) é uma complicação grave, mas a necrose papilar é mais especificamente associada ao diabetes e explica melhor a piora súbita e a hematúria." },
+                    { text: "Abscesso perirrenal, com a infecção se estendendo para além da cápsula renal.", feedback: "<b>Incorreto.</b> Um abscesso perirrenal também é uma complicação grave, mas a necrose papilar é mais fortemente associada à tríade de diabetes, infecção e piora renal aguda com hematúria." },
+                    { text: "Necrose papilar, devido à isquemia das papilas renais exacerbada pela inflamação e pela microangiopatia diabética.", feedback: "<b>Correto.</b> O diabetes mellitus é o principal fator de risco para necrose papilar. A microangiopatia diabética já compromete a vascularização da medula renal. A inflamação e o edema da pielonefrite aguda aumentam a pressão intersticial, levando à isquemia e necrose das pontas das pirâmides medulares (papilas). O desprendimento da papila necrosada causa dor, obstrução, hematúria e insuficiência renal aguda." },
+                    { text: "Evolução para pielonefrite crônica obstrutiva em poucos dias de infecção.", feedback: "<b>Incorreto.</b> A evolução para pielonefrite crônica é um processo de meses a anos, resultado de infecções recorrentes ou inflamação persistente, não um evento agudo que ocorre em dias." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "10. A principal distinção histopatológica entre a pielonefrite aguda e a pielonefrite crônica reside no tipo de infiltrado inflamatório e na presença de alterações arquiteturais permanentes. Qual achado confirmaria inequivocamente o diagnóstico de pielonefrite crônica em detrimento da aguda?",
+                options: [
+                    { text: "Presença de infiltrado polimorfonuclear neutrofílico no interstício renal.", feedback: "<b>Incorreto.</b> Este é o achado característico da inflamação aguda. Embora exacerbações agudas possam ocorrer em um rim cronicamente doente (pielonefrite crônica agudizada), a presença de neutrófilos por si só define um processo agudo." },
+                    { text: "Edema intersticial difuso e congestão vascular.", feedback: "<b>Incorreto.</b> Edema e congestão são sinais clássicos da inflamação aguda, não da crônica, que é caracterizada por fibrose." },
+                    { text: "Formação de abscessos focais no córtex renal.", feedback: "<b>Incorreto.</b> A formação de abscessos (coleções de neutrófilos) é uma manifestação da pielonefrite aguda." },
+                    { text: "Fibrose intersticial zonal com infiltrado mononuclear e atrofia tubular associada.", feedback: "<b>Correto.</b> A presença de fibrose (cicatrização), um infiltrado de células crônicas (linfócitos, plasmócitos) e as consequências a longo prazo da inflamação (atrofia dos túbulos) são as marcas definitivas de um processo crônico e irreversível." }
+                ],
+                correctAnswer: 3
+            },
+            // Bloco III: Calculose Renal (Litíase)
+            {
+                question: "11. A formação de cálculos renais é um processo multifatorial que depende de um desequilíbrio entre fatores promotores e inibidores da cristalização na urina. Qual das seguintes afirmações descreve com maior precisão o evento inicial e fundamental na patogênese da maioria dos cálculos?",
+                options: [
+                    { text: "A adesão bacteriana ao urotélio, que serve como um núcleo para a deposição de cristais, independentemente da composição química da urina.", feedback: "<b>Incorreto.</b> A adesão bacteriana é crucial para a formação de cálculos infecciosos (estruvita), mas não é o evento inicial para a maioria dos cálculos, como os de oxalato de cálcio, que são os mais comuns e frequentemente estéreis." },
+                    { text: "A supersaturação da urina com um soluto específico (por exemplo, oxalato de cálcio), que leva à nucleação de cristais, seja de forma homogênea ou heterogênea.", feedback: "<b>Correto.</b> A condição físico-química indispensável para que qualquer soluto comece a cristalizar é a supersaturação. A urina deve conter mais soluto do que o líquido pode dissolver. A partir daí, os cristais podem se formar (nucleação) e crescer. É o ponto de partida para todos os tipos de cálculos." },
+                    { text: "Uma deficiência primária de inibidores da cristalização, como o citrato, que permite a agregação de cristais mesmo em urina com concentrações normais de solutos.", feedback: "<b>Incorreto.</b> A deficiência de inibidores (como a hipocitratúria) é um fator de risco muito importante, mas ela age permitindo que os cristais formados na urina supersaturada cresçam e se agreguem. Sem supersaturação inicial, não haveria cristais para agregar." },
+                    { text: "O pH urinário alcalino, que é um requisito universal para a precipitação de todos os tipos de cálculos renais, incluindo os de ácido úrico.", feedback: "<b>Incorreto.</b> O pH é crucial, mas seu efeito varia. A urina alcalina favorece cálculos de fosfato de cálcio e estruvita, mas a urina ácida é necessária para a formação de cálculos de ácido úrico e cistina. Portanto, não é um requisito universal." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "12. Um paciente apresenta-se com cólica renal e a análise de imagem revela um grande cálculo coraliforme (que ocupa a pelve e os cálices renais). A análise da urina mostra um pH de 8,0 e a urocultura é positiva para <i>Proteus sp.</i>. Qual é a composição mais provável deste cálculo?",
+                options: [
+                    { text: "Oxalato de cálcio, associado à hipercalciúria idiopática.", feedback: "<b>Incorreto.</b> Cálculos de oxalato de cálcio são os mais comuns, mas geralmente não atingem o tamanho coraliforme e não estão associados a infecção por <i>Proteus</i> ou urina alcalina." },
+                    { text: "Fosfato de amônio e magnésio (estruvita), formado em urina alcalina infectada.", feedback: "<b>Correto.</b> A tríade de cálculo coraliforme, pH urinário alcalino (>7,2) e infecção por bactéria produtora de urease (como <i>Proteus</i>) é patognomônica dos cálculos de estruvita, também chamados de cálculos infecciosos." },
+                    { text: "Ácido úrico, precipitado em urina ácida devido a um distúrbio do metabolismo das purinas.", feedback: "<b>Incorreto.</b> Cálculos de ácido úrico formam-se em urina ácida (pH < 5,5) e são radiotransparentes, o que contradiz as outras informações do caso." },
+                    { text: "Cistina, resultante de um defeito genético no transporte tubular de aminoácidos.", feedback: "<b>Incorreto.</b> Cálculos de cistina também podem ser coraliformes, mas se formam em urina ácida e são resultado de uma doença metabólica hereditária (cistinúria), não de infecção." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "13. Um paciente em tratamento com quimioterapia para leucemia mieloide aguda desenvolve dor lombar intensa. Uma ultrassonografia revela múltiplos cálculos radiotransparentes nos rins. O pH urinário é de 5,0. Qual fator está mais diretamente relacionado à formação desses cálculos?",
+                options: [
+                    { text: "Hipercalcemia secundária à lise óssea induzida pela quimioterapia, levando à formação de cálculos de fosfato de cálcio.", feedback: "<b>Incorreto.</b> Cálculos de cálcio são radiopacos, e o caso descreve cálculos radiotransparentes. Além disso, eles se formam preferencialmente em urina mais alcalina." },
+                    { text: "Infecção urinária por bactérias urease-positivas, comum em pacientes imunossuprimidos, levando a cálculos de estruvita.", feedback: "<b>Incorreto.</b> Cálculos de estruvita são radiopacos e se formam em urina alcalina (pH > 7,2), o oposto do que é descrito no caso (pH 5,0)." },
+                    { text: "Aumento da destruição celular (turnover) devido à doença e ao tratamento, levando à hiperuricemia e hiperuricosúria em um ambiente de urina ácida.", feedback: "<b>Correto.</b> Este quadro é conhecido como síndrome de lise tumoral. A quimioterapia para doenças de alto turnover celular, como a leucemia, causa a liberação maciça de purinas dos ácidos nucleicos, que são metabolizadas em ácido úrico. Em urina ácida (pH 5,0), o ácido úrico é pouco solúvel e precipita, formando cálculos radiotransparentes." },
+                    { text: "Defeito tubular na reabsorção de cálcio induzido por fármacos quimioterápicos, causando hipercalciúria sem hipercalcemia.", feedback: "<b>Incorreto.</b> Embora alguns quimioterápicos possam causar disfunção tubular, isso levaria a cálculos de cálcio, que são radiopacos, e não explica o pH ácido como fator principal." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "14. Embora a hipercalcemia seja um fator de risco conhecido para a formação de cálculos de sais de cálcio, a maioria dos pacientes com este tipo de cálculo apresenta níveis séricos de cálcio normais. Qual é a alteração metabólica subjacente mais comum encontrada nesses indivíduos?",
+                options: [
+                    { text: "Hiperparatireoidismo primário subclínico.", feedback: "<b>Incorreto.</b> O hiperparatireoidismo primário causa hipercalcemia e é uma causa importante de cálculos de cálcio, mas não é a causa mais comum. A maioria dos pacientes com cálculos de cálcio não tem hiperparatireoidismo." },
+                    { text: "Excreção urinária aumentada de citrato (hipercitratúria).", feedback: "<b>Incorreto.</b> O citrato é um inibidor da formação de cálculos. Portanto, a hipercitratúria (excesso de citrato) seria protetora, enquanto a hipocitratúria (deficiência de citrato) é um fator de risco." },
+                    { text: "Acidose tubular renal distal.", feedback: "<b>Incorreto.</b> A acidose tubular renal é uma causa metabólica de cálculos de fosfato de cálcio devido à urina alcalina e hipercalciúria, mas é uma condição relativamente rara e não a alteração mais comum." },
+                    { text: "Hipercalciúria sem hipercalcemia (idiopática ou por distúrbio de reabsorção tubular).", feedback: "<b>Correto.</b> Esta é a anormalidade metabólica mais frequentemente encontrada em pacientes formadores de cálculos de cálcio. Eles excretam uma quantidade excessiva de cálcio na urina, o que leva à supersaturação, mas seus níveis de cálcio no sangue permanecem normais." }
+                ],
+                correctAnswer: 3
+            },
+            {
+                question: "15. A patogênese da litíase renal envolve uma sequência de eventos: nucleação, crescimento, agregação e retenção. A urina normal contém substâncias que antagonizam esses processos. Qual das seguintes substâncias NÃO é considerada um inibidor natural da formação de cálculos?",
+                options: [
+                    { text: "Citrato", feedback: "<b>Incorreto.</b> O citrato é um dos inibidores mais importantes. Ele se liga ao cálcio na urina, formando um complexo solúvel e impedindo que o cálcio se ligue ao oxalato ou fosfato para formar cristais." },
+                    { text: "Magnésio", feedback: "<b>Incorreto.</b> O magnésio também é um inibidor. Ele compete com o cálcio para se ligar ao oxalato, formando oxalato de magnésio, que é muito mais solúvel que o oxalato de cálcio." },
+                    { text: "Pirofosfato", feedback: "<b>Incorreto.</b> O pirofosfato é um inibidor que atua na superfície dos cristais, impedindo seu crescimento e agregação." },
+                    { text: "Sódio", feedback: "<b>Correto.</b> O sódio não é um inibidor; pelo contrário, é um promotor da formação de cálculos. Uma dieta rica em sódio aumenta a excreção urinária de cálcio (aumentando a saturação) e diminui a excreção do inibidor citrato, elevando significativamente o risco de litíase." }
+                ],
+                correctAnswer: 3
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function buildQuiz() {
+            quizData.forEach((item, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'bg-white p-6 rounded-lg shadow-md';
+                questionBlock.innerHTML = `
+                    <h3 class="text-lg font-semibold mb-4">${item.question}</h3>
+                    <div id="options-container-${index}" class="space-y-3">
+                        ${item.options.map((option, optionIndex) => `
+                            <div class="option-wrapper">
+                                <button onclick="selectAnswer(${index}, ${optionIndex})" class="quiz-option w-full text-left p-3 border-2 border-gray-200 rounded-md hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                                    ${option.text}
+                                </button>
+                                <div id="feedback-${index}-${optionIndex}" class="feedback">
+                                    ${option.feedback}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.appendChild(questionBlock);
+            });
+        }
+
+        function selectAnswer(questionIndex, selectedOptionIndex) {
+            const questionData = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`options-container-${questionIndex}`);
+            const buttons = optionsContainer.querySelectorAll('.quiz-option');
+
+            // Prevenir novas seleções
+            buttons.forEach(button => {
+                button.disabled = true;
+                button.classList.add('selected');
+                button.classList.remove('hover:bg-e0e7ff', 'hover:transform', 'hover:-translate-y-0.5');
+            });
+
+            buttons.forEach((button, index) => {
+                const feedbackDiv = document.getElementById(`feedback-${questionIndex}-${index}`);
+                feedbackDiv.style.display = 'block';
+
+                if (index === questionData.correctAnswer) {
+                    button.classList.add('correct');
+                    feedbackDiv.classList.add('feedback-correct');
+                } else {
+                    button.classList.add('incorrect');
+                    feedbackDiv.classList.add('feedback-incorrect');
+                }
+            });
+        }
+
+        buildQuiz();
+    </script>
+
+</body>
+</html>
